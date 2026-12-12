@@ -9,15 +9,18 @@ import { parse } from 'yaml';
 
 const workflow = (name: string) => readFileSync(`.github/workflows/${name}.yml`, 'utf8');
 
-it.each(['ci', 'deploy'])('validates %s with the GitHub Actions workflow schema', async (name) => {
-  const result = parseWorkflow(
-    { name: `${name}.yml`, content: workflow(name) },
-    new NoOperationTraceWriter(),
-  );
-  expect(result.value).toBeTruthy();
-  if (result.value) await convertWorkflowTemplate(result.context, result.value);
-  expect(result.context.errors.getErrors()).toEqual([]);
-});
+it.each(['ci', 'deploy', 'native-apps'])(
+  'validates %s with the GitHub Actions workflow schema',
+  async (name) => {
+    const result = parseWorkflow(
+      { name: `${name}.yml`, content: workflow(name) },
+      new NoOperationTraceWriter(),
+    );
+    expect(result.value).toBeTruthy();
+    if (result.value) await convertWorkflowTemplate(result.context, result.value);
+    expect(result.context.errors.getErrors()).toEqual([]);
+  },
+);
 it('runs the real local commands on pull requests without deployment credentials', () => {
   const source = workflow('ci');
   const config = parse(source);
@@ -46,6 +49,34 @@ it('runs the real local commands on pull requests without deployment credentials
   expect(artifactStep.uses).toContain('b7c566a772e6b6bfb58ed0dc250532a479d7789f');
   expect(artifactStep.with.path).toBe('dist/');
   expect(artifactStep.with['if-no-files-found']).toBe('error');
+});
+it('builds APK and Windows installers as downloadable artifacts without secrets or deployment', () => {
+  const source = workflow('native-apps');
+  const config = parse(source);
+  expect(config.on).toHaveProperty('push');
+  expect(config.on).toHaveProperty('workflow_dispatch');
+  expect(source).not.toMatch(/secrets\\.|wrangler deploy/);
+  expect(config.jobs.android['runs-on']).toBe('ubuntu-latest');
+  expect(
+    config.jobs.android.steps.some((step: { run?: string }) => step.run?.includes('assembleDebug')),
+  ).toBe(true);
+  expect(
+    config.jobs.android.steps.some(
+      (step: { uses?: string; with?: Record<string, string> }) =>
+        step.uses?.startsWith('actions/upload-artifact@') &&
+        step.with?.name === 'esmairo-admin-android-apk',
+    ),
+  ).toBe(true);
+  expect(config.jobs.windows['runs-on']).toBe('windows-latest');
+  expect(
+    config.jobs.windows.steps.some((step: { run?: string }) => step.run?.includes('windows:build')),
+  ).toBe(true);
+  expect(
+    config.jobs.windows.steps.some(
+      (step: { uses?: string; with?: Record<string, string> }) =>
+        step.uses?.startsWith('actions/upload-artifact@') && step.with?.path === 'release/*.exe',
+    ),
+  ).toBe(true);
 });
 it('only permits an explicit owner-gated deployment from main with both secrets', () => {
   const config = parse(workflow('deploy'));

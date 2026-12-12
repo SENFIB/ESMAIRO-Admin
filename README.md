@@ -53,6 +53,10 @@ npm run dry-run     # ساخت و بررسی Wrangler؛ بدون انتشار
 
 برای جزییات افزودن یک تب بدون ویرایش core به [راهنمای توسعه](docs/DEVELOPMENT.fa.md) رجوع کنید. کارهای باقیمانده برای adapter زنده در [قرارداد اتصال](docs/INTEGRATION.fa.md) آمده‌اند.
 
+## نسخهٔ اندروید و ویندوز
+
+Workflow جداگانهٔ [ساخت برنامه‌های بومی](.github/workflows/native-apps.yml) با push یا اجرای دستی، Artifact نصب‌شدنی اندروید (`app-debug.apk`) و ویندوز x64 (نصاب و portable) می‌سازد. از Actions همان اجرا `esmairo-admin-android-apk` و `esmairo-admin-windows-x64` را دریافت کنید؛ جزئیات نصب و محدودیت امضا در [راهنمای Native](docs/NATIVE.fa.md) است. این برنامه‌های بومی مستقل و **آفلاین/آزمایشی** هستند؛ هیچ کلید یا API واقعی Party در بسته وجود ندارد. این فایل‌ها در release قبلی ساخته نشده بودند؛ اکنون workflow و packageها برای ساختشان اضافه شده‌اند.
+
 ## مجوز نمایش وب‌پنل
 
 تب وب تنها با URL ثابت HTTPS در manifest ثبت می‌شود؛ URL پارامتر، اعتبارنامه، پورت دلخواه و مسیر ناامن رد می‌شود. iframe با sandbox محدود و `referrerPolicy=no-referrer` نمایش داده می‌شود و پیوند جداگانهٔ `noopener noreferrer` همیشه موجود است. سیاست CSP و `X-Frame-Options` سایت مقصد را نمی‌توان از مرکز دور زد. اگر مقصد embed را ممنوع کرده باشد، در manifest مقدار `embed` را `false` قرار دهید تا همان ورود مستقل در تب مرورگر حفظ شود.

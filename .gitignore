@@ -34,3 +34,9 @@ secrets.*
 
 # Locally generated downloadable build archive
 artifacts/
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+release/
+!.env.native

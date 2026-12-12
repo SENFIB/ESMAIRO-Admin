@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ESMAIRO Admin</string>
+    <string name="title_activity_main">ESMAIRO Admin</string>
+    <string name="package_name">org.esmairo.admin</string>
+    <string name="custom_url_scheme">org.esmairo.admin</string>
+</resources>

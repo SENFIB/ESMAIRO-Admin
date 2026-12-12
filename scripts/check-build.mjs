@@ -10,13 +10,19 @@ const signatures = [
   /https?:\/\/[^/\s:@]+:[^/\s@]+@[^/\s]+/,
   /[?&](?:access_token|api_key|secret|password|token)=[^&\s]{8,}/i,
 ];
+const nativeDemo = process.argv.includes('--native-demo');
 const localFile =
-  /(?:^|\/)(?:\.env(?!\.example$)|\.dev\.vars|secrets(?:$|[./])|.*\.(?:pem|pfx|p12|key)$|node_modules\/|dist\/)/;
+  /(?:^|\/)(?:\.env(?!\.example$|\.native$)|\.dev\.vars|secrets(?:$|[./])|.*\.(?:pem|pfx|p12|key)$|node_modules\/|dist\/)/;
 const browserForbidden =
-  /\b(?:localStorage|sessionStorage|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID)\b|__Secure-esmairo-|worker\/module|support@party\.invalid/;
+  /\b(?:localStorage|sessionStorage|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID)\b|__Secure-esmairo-/;
+const productionOnlyForbidden = /worker\/module|support@party\.invalid/;
 function check(file, browser = false) {
   const value = readFileSync(file, 'utf8');
-  if (signatures.some((s) => s.test(value)) || (browser && browserForbidden.test(value))) {
+  if (
+    signatures.some((s) => s.test(value)) ||
+    (browser && browserForbidden.test(value)) ||
+    (browser && !nativeDemo && productionOnlyForbidden.test(value))
+  ) {
     throw new Error(`Potential sensitive content in ${file}. Check manually; contents redacted.`);
   }
 }

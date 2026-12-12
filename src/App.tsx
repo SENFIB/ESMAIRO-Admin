@@ -22,7 +22,11 @@ export function App() {
     setSelected(id);
   }
   return (
-    <div className="hub" data-theme={light ? 'light' : 'dark'}>
+    <div
+      className="hub"
+      data-theme={light ? 'light' : 'dark'}
+      data-native-demo={import.meta.env.VITE_NATIVE_MOCK === 'true' ? 'true' : 'false'}
+    >
       <header className="appbar">
         <div className="brand-wrap">
           <div ref={setMobileMenu} className="mobile-menu" />

@@ -32,8 +32,9 @@ it('does not link any project frontend to its own fetch target, storage or serve
   expect(Object.keys(modules).length).toBeGreaterThan(4);
   for (const source of Object.values(modules)) {
     expect(source).not.toMatch(
-      /\b(?:localStorage|sessionStorage|XMLHttpRequest|fetch|import\.meta\.env)\b|from ['"][^'"]*\/(?:server|mock|worker)\b/,
+      /\b(?:localStorage|sessionStorage|XMLHttpRequest|fetch)\b|from ['"][^'"]*\/(?:server|mock|worker)\b/,
     );
+    expect(source).not.toMatch(/import\.meta\.env\.(?!VITE_NATIVE_MOCK\b)[A-Z_]+/);
   }
 });
 

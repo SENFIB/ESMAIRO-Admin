@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none">
+  <title>ESMAIRO Admin</title>
+  <defs>
+    <linearGradient id="gold" x1="5" y1="2" x2="31" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffdf94"/><stop offset="0.5" stop-color="#f1c264"/><stop offset="1" stop-color="#d49a36"/>
+    </linearGradient>
+  </defs>
+  <path d="M11 4H46L38 13H3L11 4ZM11 18.5H40L32 27.5H3L11 18.5ZM11 33H46L38 42H3L11 33Z" fill="url(#gold)"/>
+</svg>

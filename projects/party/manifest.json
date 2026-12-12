@@ -1,0 +1,9 @@
+{
+  "id": "party",
+  "name": "ESMAIRO Party",
+  "icon": "party",
+  "color": "#efc674",
+  "order": 10,
+  "kind": "module",
+  "mode": "mock"
+}

@@ -23,6 +23,8 @@ it('runs the real local commands on pull requests without deployment credentials
   const config = parse(source);
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   expect(config.on).toHaveProperty('pull_request');
+  expect(config.on).toHaveProperty('push');
+  expect(config.on).toHaveProperty('workflow_dispatch');
   expect(source).not.toMatch(/secrets\.|wrangler deploy/);
   expect(pkg.devDependencies['@playwright/test']).toBeTruthy();
   const steps = config.jobs.check.steps.map((step: { run?: string }) => step.run).filter(Boolean);
@@ -38,6 +40,12 @@ it('runs the real local commands on pull requests without deployment credentials
   for (const name of ['test', 'check', 'build', 'test:e2e', 'dry-run'])
     expect(pkg.scripts[name]).toBeTruthy();
   expect(pkg.scripts['dry-run']).toContain('--dry-run');
+  const artifactStep = config.jobs.check.steps.find((step: { uses?: string }) =>
+    step.uses?.startsWith('actions/upload-artifact@'),
+  );
+  expect(artifactStep.uses).toContain('b7c566a772e6b6bfb58ed0dc250532a479d7789f');
+  expect(artifactStep.with.path).toBe('dist/');
+  expect(artifactStep.with['if-no-files-found']).toBe('error');
 });
 it('only permits an explicit owner-gated deployment from main with both secrets', () => {
   const config = parse(workflow('deploy'));

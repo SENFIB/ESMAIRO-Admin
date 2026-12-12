@@ -1,7 +1,10 @@
 name: Check ESMAIRO Admin
 
 on:
+  push:
+    branches: ["**"]
   pull_request:
+  workflow_dispatch:
   workflow_call:
 
 permissions:
@@ -30,3 +33,11 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
       - run: npm run dry-run
+      - name: Upload the ready-to-download Worker build
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: esmairo-admin-build
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14

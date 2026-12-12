@@ -30,7 +30,7 @@ npm run test:e2e    # آزمون رابط، عرض موبایل، تب‌ها، 
 npm run dry-run     # ساخت و بررسی Wrangler؛ بدون انتشار
 ```
 
-`npm run build` علاوه بر Vite، وجود فایل‌های خروجی و نشانه‌های secret یا storage مرورگری را بررسی می‌کند. آزمون‌ها با Worker/build واقعی اجرا می‌شوند؛ برای dry-run، Wrangler فقط فایل‌های محلی را می‌سازد.
+`npm run build` علاوه بر Vite، وجود فایل‌های خروجی و نشانه‌های secret یا storage مرورگری را بررسی می‌کند. با هر push، PR یا اجرای دستی GitHub Actions، پس از موفقیت تست‌ها و dry-run، محتوای `dist/` را به‌صورت Artifact با نام `esmairo-admin-build` و مهلت نگهداری ۱۴روزه منتشر می‌کند؛ از صفحهٔ اجرای workflow در GitHub گزینهٔ **Artifacts → esmairo-admin-build** را دانلود کنید. این خروجی build است، نه deploy. آزمون‌ها با Worker/build واقعی اجرا می‌شوند؛ برای dry-run، Wrangler فقط فایل‌های محلی را می‌سازد.
 
 ## انتشار — فقط با اجازهٔ صریح مالک
 

@@ -1,0 +1,670 @@
+.dashboard,
+.stats-strip,
+.chart-row {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.stats-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stat-card {
+  position: relative;
+  padding: 18px 20px 17px;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, var(--chart-color) 3.8%, var(--surface)),
+    var(--surface) 59%
+  );
+}
+.stat-gold {
+  --chart-color: var(--gold);
+}
+.stat-green {
+  --chart-color: var(--green);
+}
+.stat-purple {
+  --chart-color: var(--purple);
+}
+.stat-blue {
+  --chart-color: var(--blue);
+}
+.stat-heading,
+.stat-foot,
+.stat-trend,
+.stat-amount {
+  display: flex;
+  align-items: center;
+}
+.stat-heading {
+  gap: 11px;
+}
+.stat-heading h2 {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 550;
+}
+.stat-heading > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  color: var(--chart-color);
+  background: color-mix(in srgb, var(--chart-color) 11%, transparent);
+}
+.stat-heading .lucide {
+  stroke-width: 1.95;
+}
+.stat-amount {
+  gap: 7px;
+  font-size: 29px;
+  line-height: 1.48;
+  margin: 9px 0 6px;
+  font-weight: 750;
+  font-variant-numeric: normal;
+}
+.stat-amount small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  align-self: baseline;
+}
+.stat-foot {
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  width: fit-content;
+}
+.stat-trend {
+  font-size: 13px;
+  gap: 2px;
+  font-weight: 600;
+  direction: ltr;
+  line-height: 21px;
+}
+.stat-trend svg {
+  stroke-width: 2.3;
+}
+.stat-trend.up {
+  color: var(--green);
+}
+.stat-trend.down {
+  color: var(--red);
+}
+.sparkline {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  width: 37%;
+  height: 41px;
+  overflow: visible;
+  color: var(--chart-color);
+  z-index: -1;
+}
+@container (max-width: 195px) {
+  .stat-foot > span + span {
+    display: none;
+  }
+  .stat-heading {
+    gap: 9px;
+  }
+  .stat-heading h2 {
+    font-size: 13px;
+  }
+}
+@container (max-width: 150px) {
+  .stat-amount small {
+    font-size: 10px;
+  }
+  .stat-heading h2 {
+    font-size: 12px;
+  }
+}
+.chart-row {
+  grid-template-columns: minmax(0, 1.94fr) minmax(292px, 1fr);
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 35px;
+}
+.card-heading .icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--muted);
+  margin-inline-end: 0;
+}
+.card-heading .icon-btn > .lucide {
+  width: 19px;
+  height: 19px;
+}
+.sales-chart,
+.donut-card {
+  padding: 20px 23px;
+  min-height: 324px;
+  display: flex;
+  flex-direction: column;
+}
+.chart-unit {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  margin-inline-start: 4px;
+}
+
+.sales-chart .select-wrap svg {
+  width: 15px;
+  left: 10px;
+}
+.plot {
+  flex: 1;
+  margin: 30px 14px 38px 30px;
+  position: relative;
+  font-size: 12px;
+  color: var(--muted);
+}
+.grid-line {
+  width: 100%;
+  position: absolute;
+  border-top: 1px dashed var(--line-bright);
+}
+.grid-line span {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 0;
+  transform: translateY(-50%);
+}
+.x-axis {
+  position: absolute;
+  bottom: -35px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+}
+.sales-line {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--gold);
+  position: absolute;
+  inset: 0;
+}
+.chart-marker {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--surface);
+  box-shadow:
+    0 0 0 4px var(--gold-line),
+    0 0 15px var(--gold-line);
+}
+.chart-marker.showing {
+  height: 13px;
+  width: 13px;
+}
+.chart-tooltip {
+  position: absolute;
+  box-shadow: var(--floating-shadow);
+  background: var(--raised);
+  border: 1px solid var(--line-bright);
+  line-height: 1.85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 15px;
+  border-radius: 10px;
+  min-width: 124px;
+  white-space: nowrap;
+  color: var(--secondary);
+  pointer-events: none;
+}
+.chart-tooltip strong {
+  color: var(--text);
+  font-weight: 650;
+  font-size: 13px;
+}
+.chart-control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: crosshair;
+}
+.plot:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 7px;
+  border-radius: 5px;
+}
+.donut-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.donut {
+  width: 174px;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.donut svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.donut circle {
+  transition: opacity 0.15s;
+}
+.donut > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3px;
+}
+.donut strong {
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.donut span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.donut-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 6px;
+}
+.donut-legend button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 7px;
+}
+.donut-legend button:hover span,
+.donut-legend button:focus span {
+  color: var(--text);
+}
+.donut-legend span {
+  color: var(--secondary);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.donut-legend span::before {
+  content: "";
+  width: 8px;
+  aspect-ratio: 1;
+  background: var(--dot);
+  border-radius: 50%;
+}
+.donut-legend strong {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.latest {
+  overflow: hidden;
+}
+.latest .card-heading {
+  padding: 18px 23px;
+}
+@media (min-width: 1550px) {
+  .stat-card {
+    padding: 21px 23px;
+  }
+  .stat-amount {
+    font-size: 32px;
+  }
+  .donut {
+    width: 187px;
+  }
+  .sales-chart,
+  .donut-card {
+    min-height: 350px;
+  }
+  .donut-legend {
+    justify-content: space-around;
+  }
+  .stat-heading h2 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1250px) {
+  .stat-card {
+    padding: 16px;
+  }
+  .stat-amount {
+    font-size: 27px;
+  }
+  .sales-chart,
+  .donut-card {
+    padding: 18px;
+  }
+  .chart-row {
+    grid-template-columns: minmax(0, 1.85fr) minmax(274px, 1fr);
+  }
+  .x-axis span:nth-child(even) {
+    display: none;
+  }
+  .donut-legend span {
+    font-size: 11px;
+  }
+  .sparkline {
+    height: 41px;
+  }
+}
+@media (max-width: 1070px) {
+  .stat-card {
+    padding: 14px;
+  }
+  .stat-heading > span {
+    width: 35px;
+  }
+  .stat-heading svg {
+    width: 19px;
+    height: 19px;
+  }
+  .stat-amount {
+    margin-top: 8px;
+  }
+  .plot {
+    margin-right: 8px;
+  }
+  .sales-chart,
+  .donut-card {
+    min-height: 302px;
+  }
+  .donut {
+    width: 157px;
+  }
+  .chart-row {
+    grid-template-columns: minmax(0, 1.65fr) minmax(261px, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .stat-card {
+    padding: 12px;
+  }
+  .stat-heading h2 {
+    font-size: 12px;
+  }
+  .stat-heading > span {
+    width: 32px;
+    border-radius: 9px;
+  }
+  .stat-heading svg {
+    width: 18px;
+    height: 18px;
+  }
+  .stat-amount {
+    font-size: 24px;
+    line-height: 36px;
+  }
+  .stat-amount small {
+    font-size: 10px;
+  }
+  .sparkline {
+    left: 11px;
+    bottom: 7px;
+    height: 36px;
+    width: 40%;
+  }
+  .stat-trend {
+    font-size: 12px;
+  }
+  .stat-trend svg {
+    width: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-card {
+    padding: 14px 16px;
+  }
+  .chart-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sales-chart,
+  .donut-card {
+    padding: 17px;
+  }
+  .sales-chart {
+    min-height: 285px;
+  }
+  .donut-card {
+    min-height: 0;
+  }
+  .donut-content {
+    flex-direction: row;
+    gap: 22px;
+    justify-content: space-around;
+  }
+  .donut-legend {
+    flex-direction: column;
+    flex: 1;
+    max-width: 50%;
+    min-width: 118px;
+    justify-content: center;
+    gap: 10px;
+  }
+  .donut-legend button {
+    flex-direction: row;
+    text-align: start;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .donut-legend span {
+    font-size: 12px;
+  }
+  .donut-legend strong {
+    font-size: 14px;
+  }
+  .donut {
+    width: 44%;
+    max-width: 160px;
+  }
+  .donut strong {
+    font-size: 23px;
+  }
+  .latest .card-heading {
+    padding: 15px 17px;
+  }
+  .plot {
+    font-size: 11px;
+  }
+  .chart-unit {
+    font-size: 10px;
+  }
+}
+@media (max-width: 485px) {
+  .stat-card {
+    padding: 12px 13px 11px;
+  }
+  .stat-heading {
+    gap: 7px;
+  }
+  .stat-amount {
+    margin: 6px 0 3px;
+  }
+  .sparkline {
+    height: 30px;
+  }
+  .chart-unit {
+    display: block;
+    margin: 0;
+  }
+  .sales-chart {
+    min-height: 258px;
+  }
+  .sales-chart .select-wrap select {
+    height: 32px;
+  }
+  .plot {
+    margin: 24px 8px 32px 18px;
+  }
+  .grid-line span {
+    right: calc(100% + 9px);
+  }
+  .x-axis {
+    bottom: -31px;
+  }
+  .donut-content {
+    gap: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .stat-card {
+    padding: 11px;
+  }
+  .stat-heading h2 {
+    font-size: 11.5px;
+  }
+  .donut strong {
+    font-size: 20px;
+  }
+  .donut-legend span {
+    font-size: 11px;
+  }
+  .donut-legend strong {
+    font-size: 13px;
+  }
+}
+
+.stat-amount {
+  line-height: 41px;
+  align-items: baseline;
+}
+.stat-amount.sales {
+  font-size: min(29px, 12.5cqi);
+  gap: min(5px, 2cqi);
+  white-space: nowrap;
+}
+.stat-amount small {
+  line-height: 1.5;
+}
+@media (max-width: 800px) {
+  .stat-amount {
+    line-height: 36px;
+  }
+  .stat-amount.sales {
+    font-size: min(24px, 12.5cqi);
+  }
+}
+@media (min-width: 981px) and (max-height: 850px) {
+  .hub {
+    --bar-height: 67px;
+    --gap: 16px;
+  }
+  .party .page-inner {
+    padding-top: 17px;
+  }
+  .party .page-head {
+    margin-bottom: 16px;
+  }
+  .page-title h1 {
+    font-size: 24px;
+  }
+  .stat-card {
+    padding-block: 14px 12px;
+  }
+  .stat-heading > span {
+    width: 34px;
+    border-radius: 10px;
+  }
+  .stat-amount {
+    margin: 6px 0 2px;
+    font-size: 27px;
+    line-height: 38px;
+  }
+  .stat-amount.sales {
+    font-size: min(27px, 12.5cqi);
+  }
+  .sparkline {
+    height: 34px;
+    bottom: 8px;
+  }
+  .sales-chart,
+  .donut-card {
+    padding-block: 14px;
+    min-height: 284px;
+  }
+  .donut-content {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .donut {
+    width: 149px;
+  }
+  .donut strong {
+    font-size: 25px;
+  }
+  .donut-legend button {
+    gap: 1px;
+  }
+  .plot {
+    margin-top: 22px;
+    margin-bottom: 33px;
+  }
+  .latest .card-heading {
+    padding-block: 14px;
+  }
+  .latest .data-table th {
+    padding-block: 10px;
+  }
+  .latest .data-table td {
+    height: 56px;
+  }
+}
+@media (min-width: 981px) and (min-height: 851px) and (max-height: 930px) {
+  .party .page-inner {
+    padding-top: 21px;
+  }
+  .party .page-head {
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    padding-block: 16px 14px;
+  }
+  .stat-amount {
+    margin-block: 8px 4px;
+  }
+  .sales-chart,
+  .donut-card {
+    padding-block: 17px;
+    min-height: 310px;
+  }
+  .donut {
+    width: 164px;
+  }
+  .latest .card-heading {
+    padding-block: 16px;
+  }
+}

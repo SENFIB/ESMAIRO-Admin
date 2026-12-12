@@ -1,0 +1,58 @@
+name: Manual release of the central Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "پس از تأیید مالک، عبارت DEPLOY ESMAIRO ADMIN را دقیق وارد کنید"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esmairo-admin-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY ESMAIRO ADMIN'
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: verify
+    environment: esmairo-admin-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Require the designated owner on the protected environment
+        env:
+          DEPLOYER: ${{ vars.ESMAIRO_ADMIN_DEPLOYER }}
+          CONFIRMATION: ${{ inputs.confirm }}
+        run: |
+          set -eu
+          test "$CONFIRMATION" = 'DEPLOY ESMAIRO ADMIN'
+          test -n "$DEPLOYER"
+          test "$DEPLOYER" = "$GITHUB_ACTOR"
+          test "$DEPLOYER" = "$GITHUB_TRIGGERING_ACTOR"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npm run dry-run
+      - name: Publish only ESMAIRO Admin
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          ./node_modules/.bin/wrangler deploy

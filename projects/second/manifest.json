@@ -1,0 +1,8 @@
+{
+  "id": "second",
+  "name": "برنامه دوم",
+  "icon": "layers",
+  "color": "#bab2f8",
+  "order": 20,
+  "kind": "pending"
+}

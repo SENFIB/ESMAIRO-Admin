@@ -1,0 +1,9 @@
+{
+  "id": "sample-module",
+  "name": "ماژول نمونه",
+  "icon": "box",
+  "color": "#7fceba",
+  "order": 30,
+  "kind": "module",
+  "mode": "mock"
+}

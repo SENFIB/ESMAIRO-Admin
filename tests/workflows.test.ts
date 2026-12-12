@@ -57,6 +57,10 @@ it('builds APK and Windows installers as downloadable artifacts without secrets 
   expect(config.on).toHaveProperty('workflow_dispatch');
   expect(source).not.toMatch(/secrets\\.|wrangler deploy/);
   expect(config.jobs.android['runs-on']).toBe('ubuntu-latest');
+  const java = config.jobs.android.steps.find((step: { uses?: string }) =>
+    step.uses?.startsWith('actions/setup-java@'),
+  );
+  expect(java.with['java-version']).toBe('21');
   expect(
     config.jobs.android.steps.some((step: { run?: string }) => step.run?.includes('assembleDebug')),
   ).toBe(true);

@@ -13,7 +13,7 @@ npm run android:sync
 cd android && ./gradlew assembleDebug
 ```
 
-نیازها: JDK 17، Android SDK platform 36/build-tools 36 و Node 22.19+. برای Windows x64 نصاب و نسخهٔ portable، روی Windows اجرا کنید:
+نیازها: JDK 21، Android SDK platform 36/build-tools 36 و Node 22.19+. برای Windows x64 نصاب و نسخهٔ portable، روی Windows اجرا کنید:
 
 ```powershell
 npm ci
